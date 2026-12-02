@@ -30,13 +30,13 @@
 (function () {
   var DELAY = 30000;                 // 30s inactivity, matches NBA
   var SESSION_KEY = 'ub_popup_shown';
-  var PHONE_DISPLAY = '(813) 820-4146';
+  var PHONE_DISPLAY = '1-813-820-4146';
   var PHONE_TEL = 'tel:+18138204146'; // dedicated popup line (E.164)
 
   // ---- DNI pages only -----------------------------------------------------
   // On DNI pages the popup drops its dedicated line and mirrors the page's own
   // number so a popup call is attributable to the DNI session. Every other
-  // page keeps the static (813) 820-4146 line and its Google Forwarding Number
+  // page keeps the static 1-813-820-4146 line and its Google Forwarding Number
   // tag.
   // Keyed on the Sparrow snippet tag rather than the URL, because DNI pages
   // have moved between paths (/qualify/dni/ and the live /qualify/2/, /5/);
