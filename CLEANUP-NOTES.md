@@ -76,3 +76,22 @@ affect production but can be removed once you're confident they won't be re-run:
   whether `/qualify/submit` is still referenced anywhere.
 
 _Last updated while building the qualify/2 trust-content sections._
+
+## PBX / Sparrow leftovers after the Caliber switch (2026-12-02, branch `ub-caliber-tracking-swap`)
+
+The Sparrow DNI script tag and `data-sparrow-phone` attributes were removed from
+`/qualify/2/`, `/qualify/5/`, `/qualify/thank-you-2/` and `/qualify/thank-you-5/`.
+These pieces are now unused but were left in place on purpose, so a rollback is a
+clean revert. Delete them only once the Caliber test is confirmed:
+
+- Inline `window.Sparrow.setTag` / `Sparrow.enrich` calls on those 12 pages. They
+  check for `window.Sparrow` first, so they do nothing now.
+- `qualify/popup.js` DNI branch (`IS_DNI`, `data-sparrow-pool`). It is false on
+  every page now, so the popup shows its own 813-820-4146 line everywhere.
+- Hidden `dni=1` field on the step-4 pages. Still needed today: `api/lead.js` uses
+  it to send funnel 2 and 5 leads to `/qualify/thank-you-2/` and `-5/`.
+- `scripts/test-attribution-e2e.js` (tests the Sparrow flow).
+- `/qualify/dni/` test clones still load Sparrow. They get no traffic.
+- Cloudflare: the `sparrow-edge-inject` worker routes for `/qualify/2/*`,
+  `/qualify/5/*`, `/qualify/thank-you-2/*`, `/qualify/thank-you-5/*` must be
+  deleted at go-live (owner does this in Cloudflare).
