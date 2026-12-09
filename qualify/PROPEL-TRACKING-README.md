@@ -1,6 +1,13 @@
 # Propel / PostbackX Direct-Link Tracking — TEST INTEGRATION
 
-**Status:** experimental A/B tracking test. Added on branch `propel-tracking-test`.
+**Status:** REMOVED 2026-12-09 (branch `ub-qualify2-swap-now-remove-propel`). The snippet blocks are gone from all four
+pages below, and the up-to-1.5 s click wait after the state pick on `/qualify/2/` is gone too. Caliber (GTM custom
+HTML tag, Supabase `/functions/v1/dni`) now does the number pool swap and call tracking. Left in place on purpose
+(they no-op without a click_id unless one arrives as `?click_id=` in the URL): `_attribution.js` click_id resolver,
+`/qualify/_postbackx.js` form_start postback, the `postbackx_click_id` hidden field, the thank-you pages' cookie
+reader, and `api/lead.js` form_submit postback and PostbackCalls enrichment tag. The rest of this file is history.
+
+**Original status:** experimental A/B tracking test. Added on branch `propel-tracking-test`.
 
 ## What it is
 A third-party direct-link click tracker. A snippet loads `direct-snippet.js` from

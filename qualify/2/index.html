@@ -9,20 +9,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-WRGCMJLR');</script>
 <!-- End Google Tag Manager -->
 
-<!-- PostbackX / Propel Direct Link Tracking -->
-<script src="https://propel-lander-api.propelsys.workers.dev/direct-snippet.js"></script>
-<script>
-PropelDirect.init({
-  trackingId: '21e14abbc56d45469deb8a',
-  offerId: '394159cb-34ac-4044-868e-37c846855f08',
-  apiUrl: 'https://propel-lander-api.propelsys.workers.dev',
-});
-</script>
-<!-- End PostbackX / Propel -->
-
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>See what utility programs you qualify for — UtilityBenefits</title>
+<title>Find help with your utility bills | UtilityBenefits</title>
 <meta name="description" content="60-second eligibility check across LIHEAP, Lifeline, state programs, and utility hardship funds. Free. No SSN needed." />
 <meta name="robots" content="noindex,nofollow" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -60,7 +49,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="lp-header">
   <div class="container">
-    <a href="/" class="lp-logo"><span class="mark">UB</span> UtilityBenefits</a>
+    <span class="lp-logo"><span class="mark">UB</span> UtilityBenefits</span>
     <a href="tel:+17867330931" class="phone">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.23 15.26l-2.54-.29a1.99 1.99 0 0 0-1.64.57l-1.84 1.84a15.045 15.045 0 0 1-6.59-6.59l1.85-1.85c.43-.43.64-1.03.57-1.64l-.29-2.52a2.001 2.001 0 0 0-1.99-1.77H5.03c-1.13 0-2.07.94-2 2.07.53 8.54 7.36 15.36 15.89 15.89 1.13.07 2.07-.87 2.07-2v-1.73c.01-1.01-.75-1.86-1.76-1.98z"/></svg>
       1-786-733-0931
@@ -180,8 +169,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="ub-programs">
   <div class="container">
     <div class="ub-programs__card">
-      <p class="ub-programs__intro">Falling behind isn't unusual &mdash; and there's more help out there than most people realize. Millions of households qualify for programs that <strong>help pay the electricity bill</strong>, cover heating and gas, lower the cost of internet and phone, or ease the pressure of <strong>rent and utilities</strong> &mdash; but never apply, because they don't know the programs exist or assume they won't qualify.</p>
-      <h2 class="ub-programs__title">See what bill help you may qualify for</h2>
+      <p class="ub-programs__intro">Falling behind isn't unusual. Many households can get help with the electric bill, heating and gas, internet and phone, or rent and utilities. Most just don't know where to start.</p>
+      <h2 class="ub-programs__title">Bills we can help you look at</h2>
       <ul class="ub-checklist">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><strong>Help paying your electricity bill</strong> &mdash; LIHEAP &amp; state utility assistance</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Heating &amp; natural gas bill help when costs spike</li>
@@ -211,7 +200,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="ub-expect__grid">
       <div class="ub-expect-tile">
         <span class="ub-expect-tile__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 4H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><path d="M9 12h6M9 16h4"/></svg></span>
-        <p>A quick, guided eligibility check &mdash; a few simple questions, about a minute</p>
+        <p>A few quick questions, about a minute</p>
       </div>
       <div class="ub-expect-tile">
         <span class="ub-expect-tile__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
@@ -268,16 +257,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return !!stateSel.value;
   }
 
-  // Give PropelDirect's click POST a moment to land before leaving the page,
-  // so the click_id is tagged from here (qualify/ATTRIBUTION-FIX-PLAN.md,
-  // UB-6). Bounded: submits regardless after CLICK_WAIT_MS from the pick, and
-  // does not wait at all when PropelDirect is not on the page (blocked).
-  var CLICK_WAIT_MS = 1500;
   var advanceGen = 0;       // bumped on pageshow so a stale wait never submits
-  function clickPending(){
-    if (!window.PropelDirect) return false;
-    return !(window.UBAttribution && UBAttribution.clickId());
-  }
   function submitNow(){
     if (form.requestSubmit) form.requestSubmit();
     else form.submit();
@@ -286,14 +266,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function check(){
     if (userTouched && isReady() && !advanceFired) {
       advanceFired = true;
-      var pickedAt = Date.now(), gen = advanceGen;
+      var gen = advanceGen;
       // Brief delay so user sees the state populated before navigating.
-      setTimeout(function wait(){
+      setTimeout(function(){
         if (gen !== advanceGen) return;
-        if (clickPending() && Date.now() - pickedAt < CLICK_WAIT_MS) {
-          setTimeout(wait, 100);
-          return;
-        }
         submitNow();
       }, 450);
     }
