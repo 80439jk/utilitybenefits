@@ -117,18 +117,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <input type="text" inputmode="numeric" id="dob" name="dob" placeholder="MM / DD / YYYY" autocomplete="bday" required />
       </div>
 
-      <div class="field">
-        <label for="citizen">Citizenship status</label>
-        <select id="citizen" name="citizen" required>
-          <option value="">Select&hellip;</option>
-          <option>U.S. Citizen</option>
-          <option>U.S. National</option>
-          <option>Lawful Permanent Resident</option>
-          <option>Qualifying immigrant status</option>
-          <option>Other / not sure</option>
-        </select>
-      </div>
-
       <div class="actions split">
         <a href="/qualify/3/" class="btn-back">&lsaquo; Back</a>
         <button type="submit" class="btn-continue" id="cta" disabled>Continue &rarr;</button>
@@ -200,10 +188,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 (function(){
   var dob = document.getElementById('dob');
-  var cit = document.getElementById('citizen');
   var cta = document.getElementById('cta');
   dob.value = sessionStorage.getItem('ub2_dob') || '';
-  cit.value = sessionStorage.getItem('ub2_citizen') || '';
   dob.addEventListener('input', function(){
     var v = dob.value.replace(/\D/g,'').slice(0,8);
     if (v.length >= 5) v = v.slice(0,2)+' / '+v.slice(2,4)+' / '+v.slice(4);
@@ -211,12 +197,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     dob.value = v;
     check();
   });
-  cit.addEventListener('change', check);
-  function check(){ cta.disabled = !(dob.value.replace(/\D/g,'').length === 8 && cit.value); }
+  function check(){ cta.disabled = !(dob.value.replace(/\D/g,'').length === 8); }
   document.getElementById('funnel-form').addEventListener('submit', function(){
     try {
       sessionStorage.setItem('ub2_dob', dob.value);
-      sessionStorage.setItem('ub2_citizen', cit.value);
     } catch(e){}
   });
   check();
