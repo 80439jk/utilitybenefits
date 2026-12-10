@@ -11,7 +11,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>Thank you. Call your specialist now | UtilityBenefits</title>
+<title>Thank you. Call a specialist now | UtilityBenefits</title>
 <meta name="description" content="Your benefits application has been received. Call your assigned case manager now to confirm eligibility and complete enrollment." />
 <meta name="robots" content="noindex,nofollow" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -228,8 +228,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       Request received
     </span>
 
-    <h1>One more step: call your specialist</h1>
-    <p class="sub">A specialist is ready to look at your bills with you. <strong id="ty-state-line">They'll go over options in your state and help you take the next step on the call.</strong></p>
+    <h1>One more step: speak to a specialist</h1>
+    <p class="sub"><strong id="ty-state-line">A specialist is ready to go over options in your state and help you take the next step.</strong></p>
 
     <!-- Compact horizontal case-number bar -->
     <div class="ty-case-bar">
@@ -240,9 +240,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- Action eyebrow + phone CTA -->
     <div>
       <span class="ty-call-eyebrow"><span class="pulse hrs-open"></span><span class="hrs-open">Agent waiting &mdash; call now</span><span class="hrs-closed">Agents available M-F 9:30am&ndash;6pm ET</span></span>
-      <div class="ty-action-line">Reference your case number when you call:</div>
       <a href="tel:+17867330931" class="ty-phone-button" id="ty-call-cta">
-        <span class="label">Call your specialist</span>
+        <span class="label">Call a specialist</span>
         <span class="num">1-786-733-0931</span>
       </a>
     </div>
@@ -254,10 +253,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<!-- What the specialist will help with -->
+<!-- What a specialist will help with -->
 <section class="ty-helps">
   <div class="container-narrow">
-    <h2>What your specialist will help with</h2>
+    <h2>What a specialist will help with</h2>
     <div class="ty-helps-list">
       <div class="item">
         <div class="icon">1</div>
@@ -299,7 +298,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- Mobile sticky bottom call bar -->
-<div class="lp-sticky-call" role="region" aria-label="Call your specialist">
+<div class="lp-sticky-call" role="region" aria-label="Call a specialist">
   <div class="meta">
     Case #<strong id="ty-case-sticky">UB-2026-0000000</strong>
   </div>
@@ -358,20 +357,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var hh12 = hh % 12 || 12;
     var t = document.getElementById('ty-filed-time');
     if (t) t.textContent = hh12 + ':' + mm + ' ' + ampm + ' ET';
-
-    // State personalization (zip prefix → region)
-    var ZIP_PREFIX_TO_STATE = {
-      '0':'MA/NH/ME','1':'NY/PA','2':'VA/DC/MD','3':'FL/GA','4':'KY/IN/MI/OH',
-      '5':'IA/MN/WI','6':'IL/KS/MO','7':'TX/LA','8':'CO/AZ/NM/UT','9':'CA/OR/WA'
-    };
-    var zip = params.get('zip') || '';
-    if (/^\d{5}$/.test(zip)) {
-      var region = ZIP_PREFIX_TO_STATE[zip[0]];
-      if (region) {
-        var sl = document.getElementById('ty-state-line');
-        if (sl) sl.textContent = 'A specialist familiar with programs in your area (' + region + ') will be on the line.';
-      }
-    }
 
     // GA4 / dataLayer
     window.dataLayer = window.dataLayer || [];
