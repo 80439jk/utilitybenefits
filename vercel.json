@@ -41,7 +41,6 @@
     { "source": "/liheap/:state/", "destination": "/electricity/assistance/liheap/:state/", "permanent": true },
     { "source": "/lifeline/", "destination": "/internet/assistance/lifeline/", "permanent": true },
     { "source": "/free-government-phone/", "destination": "/cellphone/assistance/free-government-phone/", "permanent": true },
-    { "source": "/qualify", "destination": "/qualify/0/", "permanent": true },
     { "source": "/qualify/", "destination": "/qualify/0/", "permanent": true },
     { "source": "/qualify/submit", "destination": "/qualify/thank-you/", "permanent": false },
     { "source": "/qualify/submit/", "destination": "/qualify/thank-you/", "permanent": false }
