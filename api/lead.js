@@ -10,9 +10,13 @@
  *   CALIBER_ANON_KEY      Supabase anon key   (sent as `apikey` header)
  *   CALIBER_ENDPOINT      (optional) override the default ingest URL
  *   POSTBACKCALLS_ENRICHMENT_KEY  Dedicated 10DLC campaign enrichment key
+ *   RESEND_API_KEY        Resend key for the failed-lead alert email
+ *   LEAD_ALERT_EMAIL      Where the alert goes (this repo is public, so the
+ *                         address is not hardcoded). Both are needed to alert.
  *
  * On any failure the user still gets redirected to the thank-you page so
- * the call-back experience isn't broken; the failure is logged for ops.
+ * the call-back experience isn't broken; the failure is logged for ops
+ * and emailed as a "UB Lead Failed" alert so the lead can be added by hand.
  */
 
 const crypto = require('crypto');
@@ -303,6 +307,70 @@ async function sendFormSubmitPostback(clickId) {
   }
 }
 
+// -------------------------- Failed-lead alert -------------------------- //
+// Caliber's fetch has no timeout and Vercel kills this function at 10s, so a
+// hung request would never reach the code after it. The alert goes out at this
+// mark instead; with its own 2s cap it finishes before the kill.
+const ALERT_WATCHDOG_MS = 6000;
+
+function alertConfig() {
+  const key = String(process.env.RESEND_API_KEY || '').trim();
+  const to = String(process.env.LEAD_ALERT_EMAIL || '').trim();
+  return key && to ? { key: key, to: to } : null;
+}
+
+function escapeHtml(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+// Emails the lead so it can be added to Caliber by hand. Never throws, and
+// takes at most two seconds, so it cannot break the thank-you redirect.
+async function sendLeadAlert(lead, failure) {
+  try {
+    const config = alertConfig();
+    if (!config) {
+      console.warn('lead-alert-skipped', { reason: 'not_configured', case: lead.case_number });
+      return;
+    }
+    const status = failure.status ? 'HTTP ' + failure.status : 'no response';
+    const env = process.env.VERCEL_ENV;
+    const name = [lead.first, lead.last].filter(Boolean).join(' ');
+    const subject = ('UB Lead Failed: ' + name + ' (' + status + ')' +
+      (env && env !== 'production' ? ' [' + env + ']' : '')).replace(/[\r\n]+/g, ' ');
+    const row = function (label, value) {
+      return '<li><strong>' + label + ':</strong> ' + escapeHtml(value || 'Not given') + '</li>';
+    };
+    const html = '<h2>UB lead did not save to Caliber</h2>' +
+      '<p><strong>What happened:</strong> ' + escapeHtml(failure.reason) + '</p>' +
+      '<p><strong>Status:</strong> ' + escapeHtml(status) + '</p>' +
+      (failure.detail ? '<p><strong>Caliber answer / error:</strong></p><pre>' +
+        escapeHtml(String(failure.detail).slice(0, 1000)) + '</pre>' : '') +
+      '<hr><h3>Lead details</h3><ul>' +
+      row('Name', name) +
+      row('Phone', lead.phone) +
+      row('Email', lead.email) +
+      row('State', lead.state) +
+      row('Funnel', lead.lp) +
+      row('Agreed to be contacted', lead.consent ? 'Yes' : 'No') +
+      row('Case number', lead.case_number) +
+      '</ul>';
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + config.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: 'onboarding@resend.dev', to: config.to, subject: subject, html: html
+      }),
+      signal: AbortSignal.timeout(2000)
+    });
+    if (!response.ok) console.warn('lead-alert-failed', { status: response.status, case: lead.case_number });
+  } catch (err) {
+    // Never log the exception: fetch errors can include credentials or PII.
+    console.warn('lead-alert-failed', { reason: 'request_failed', case: lead.case_number });
+  }
+}
+
 // ------------------------------- Handler ------------------------------- //
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -453,6 +521,18 @@ module.exports = async function handler(req, res) {
     return res.redirect(302, thankYou());
   }
 
+  // One alert per submission, whichever failure is seen first.
+  let alertSent = null;
+  function alertFailure(failure) {
+    if (!alertSent) {
+      alertSent = sendLeadAlert({
+        first: b.first, last: b.last, phone: b.phone, email: b.email, state: b.state,
+        lp: payload.extended.lp, consent: payload.consent.given, case_number: caseNum
+      }, failure);
+    }
+    return alertSent;
+  }
+
   // Bail out early if env vars not configured — still redirect to thank-you
   if (!HMAC_SECRET || !ANON_KEY) {
     console.warn('caliber-skip', {
@@ -462,6 +542,7 @@ module.exports = async function handler(req, res) {
       case: caseNum,
       x_request_id: reqId
     });
+    await alertFailure({ status: 0, reason: 'The Caliber keys are missing on the site, so the lead was never sent.' });
     return res.redirect(302, thankYou());
   }
 
@@ -490,6 +571,13 @@ module.exports = async function handler(req, res) {
   let statusCode = 0;
   let rawBody = '';
   let errMsg = null;
+  const watchdog = alertConfig() ? setTimeout(function () {
+    alertFailure({
+      status: 0,
+      reason: 'Caliber had not answered after ' + (ALERT_WATCHDOG_MS / 1000) +
+        ' seconds. It may still save: look up the case number in Caliber before adding the lead by hand.'
+    });
+  }, ALERT_WATCHDOG_MS) : null;
   try {
     let resp = await post(1);
     statusCode = resp.status;
@@ -514,6 +602,19 @@ module.exports = async function handler(req, res) {
     console.error('caliber-error', { error: errMsg, x_request_id: reqId, case: caseNum });
   }
 
+  if (watchdog) clearTimeout(watchdog);
+
+  const saved = statusCode >= 200 && statusCode < 300 && leadId && !errMsg;
+  if (!saved) {
+    await alertFailure({
+      status: statusCode,
+      reason: errMsg ? 'The request to Caliber failed.'
+        : statusCode >= 200 && statusCode < 300 ? 'Caliber answered but gave no lead ID.'
+        : 'Caliber rejected the lead.',
+      detail: errMsg || rawBody
+    });
+  }
+
   // Deposit before the thank-you page exposes its call button. Enrichment and
   // the PBX postback run concurrently, each bounded to two seconds, so the
   // 10DLC deposit does not add serial delay. A failure never blocks redirect.
@@ -524,6 +625,10 @@ module.exports = async function handler(req, res) {
       sendCallerEnrichment(callerEnrichmentPayload(b, payload))
     ]);
   }
+
+  // A slow save can finish while the watchdog's email is still going out; let
+  // it land, since Vercel may freeze the function after the response.
+  if (alertSent) await alertSent;
 
   // Debug mode: gated by LEAD_DEBUG_SECRET env var + matching x-debug-secret
   // header. Returns the full Caliber response inline instead of redirecting,
