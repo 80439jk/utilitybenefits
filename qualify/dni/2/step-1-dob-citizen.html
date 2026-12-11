@@ -47,7 +47,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header class="lp-header">
   <div class="container">
-    <a href="/" class="lp-logo"><span class="mark">UB</span> UtilityBenefits</a>
+    <span class="lp-logo"><span class="mark">UB</span> UtilityBenefits</span>
     <a href="tel:+17867330931" class="phone">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.23 15.26l-2.54-.29a1.99 1.99 0 0 0-1.64.57l-1.84 1.84a15.045 15.045 0 0 1-6.59-6.59l1.85-1.85c.43-.43.64-1.03.57-1.64l-.29-2.52a2.001 2.001 0 0 0-1.99-1.77H5.03c-1.13 0-2.07.94-2 2.07.53 8.54 7.36 15.36 15.89 15.89 1.13.07 2.07-.87 2.07-2v-1.73c.01-1.01-.75-1.86-1.76-1.98z"/></svg>
       (786) 733-0931
@@ -74,18 +74,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <label for="dob">Date of birth</label>
         <input type="text" inputmode="numeric" id="dob" name="dob" placeholder="MM / DD / YYYY" autocomplete="bday" maxlength="14" required />
         <p class="v-error" id="dob-error" style="display:none;color:#c0392b;font-size:.8rem;margin:.4rem 0 0;line-height:1.3;"></p>
-      </div>
-
-      <div class="field">
-        <label for="citizen">Citizenship status</label>
-        <select id="citizen" name="citizen" required>
-          <option value="">Select&hellip;</option>
-          <option>U.S. Citizen</option>
-          <option>U.S. National</option>
-          <option>Lawful Permanent Resident</option>
-          <option>Qualifying immigrant status</option>
-          <option>Other / not sure</option>
-        </select>
       </div>
 
       <div class="actions split">
@@ -128,11 +116,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 (function(){
   var dob = document.getElementById('dob');
-  var cit = document.getElementById('citizen');
   var cta = document.getElementById('cta');
   var err = document.getElementById('dob-error');
   dob.value = sessionStorage.getItem('ub2_dob') || '';
-  cit.value = sessionStorage.getItem('ub2_citizen') || '';
 
   // DOB safety nets — mirrors NBA: require a real calendar date (round-trip
   // rejects 02/30, 13/45, etc.) and an age between 18 and 110. Returns
@@ -163,20 +149,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     dob.value = v;
     check();
   });
-  cit.addEventListener('change', check);
 
   function check(){
     var prob = dobProblem(dob.value);
-    cta.disabled = !!(prob || !cit.value);
+    cta.disabled = !!prob;
     if (prob && prob !== 'incomplete') { err.textContent = prob; err.style.display = 'block'; }
     else { err.style.display = 'none'; }
   }
 
   document.getElementById('funnel-form').addEventListener('submit', function(e){
-    if (dobProblem(dob.value) || !cit.value) { e.preventDefault(); check(); return; }
+    if (dobProblem(dob.value)) { e.preventDefault(); check(); return; }
     try {
       sessionStorage.setItem('ub2_dob', dob.value);
-      sessionStorage.setItem('ub2_citizen', cit.value);
     } catch(e2){}
   });
   check();
