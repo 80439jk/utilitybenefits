@@ -408,11 +408,11 @@ module.exports = async function handler(req, res) {
 
   // Build redirect URL first — we always redirect, even on Caliber failure.
   // A/B test: funnel 4 (lp='qualify4') gets the NBA-style thank-you page at
-  // /info/thank-you-4/; every other funnel keeps the control /info/thank-you/.
+  // /qualify/thank-you-4/; every other funnel keeps the control /info/thank-you/.
   // Funnel 0 (lp='qualify0') is the 10DLC compliance funnel — a clone of funnel 4,
   // so it shares thank-you-4. Sharing keeps the existing GTM triggers and conversion
   // tracking untouched; the funnels stay separable in the CRM through the lp field.
-  // /qualify/2/ and /info/5/ run PostbackCalls DNI. They send the normal lp
+  // /qualify/2/ and /info/05/ run PostbackCalls DNI. They send the normal lp
   // (qualify2 / qualify5) plus dni=1, which only picks the thank-you page: they
   // must land on their own thank-you pages, which carry the thank-you DNI pool.
   // /info/thank-you/ is shared with /3/, /4/ and the /lp/ pages, so funnel
@@ -423,12 +423,12 @@ module.exports = async function handler(req, res) {
   // page loaded before the switch.
   function thankYou(extra) {
     var base = '/info/thank-you/';
-    if (b.lp === 'qualify4' || b.lp === 'qualify0') base = '/info/thank-you-4/';
-    else if (b.dni === '1') base = b.lp === 'qualify5' ? '/info/thank-you-5/' : '/qualify/thank-you-2/';
-    else if (b.dni === '0' && b.lp === 'qualify5') base = '/info/dni/thank-you/5/';
-    else if (b.lp === 'qualify5') base = '/info/thank-you-5/';  // lean phone-first variant
+    if (b.lp === 'qualify4' || b.lp === 'qualify0') base = '/qualify/thank-you-4/';
+    else if (b.dni === '1') base = b.lp === 'qualify5' ? '/info/thank-you-05/' : '/qualify/thank-you-2/';
+    else if (b.dni === '0' && b.lp === 'qualify5') base = '/info/dni/thank-you-05/';
+    else if (b.lp === 'qualify5') base = '/info/thank-you-05/';  // lean phone-first variant
     else if (b.lp === 'qualify2dni') base = '/qualify/thank-you-2/';
-    else if (b.lp === 'qualify5dni') base = '/info/thank-you-5/';
+    else if (b.lp === 'qualify5dni') base = '/info/thank-you-05/';
     let url = base + '?case=' + encodeURIComponent(caseNum)
       + '&zip=' + encodeURIComponent(b.zip || '')
       + '&state=' + encodeURIComponent(b.state || '')  // funnel 4 personalizes region from state (no zip collected)

@@ -1,6 +1,6 @@
 /* ============================================================
    UtilityBenefits — inactivity "Are you still there?" popup
-   Loaded on the live funnels (/qualify/2/ and /info/4/,
+   Loaded on the live funnels (/qualify/2/ and /info/04/,
    landing + steps) and the thank-you page (/info/thank-you/).
    Single shared file, so every funnel behaves identically.
 

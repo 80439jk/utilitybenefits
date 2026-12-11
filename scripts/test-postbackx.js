@@ -6,8 +6,9 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const tracking = fs.readFileSync(path.join(root, 'qualify/_postbackx.js'), 'utf8');
-// Funnel 2 stays under /qualify; funnel 5 moved to /info (Dec 10).
-const base = (v) => (v === '5' ? 'info' : 'qualify');
+// Funnel 2 stays at /qualify/2; funnel 5 moved to /info/05 (Dec 10).
+const dirOf = (v) => (v === '5' ? 'info/05' : 'qualify/' + v);
+const tyOf = (v) => (v === '5' ? '/info/thank-you-05/' : '/qualify/thank-you-' + v + '/');
 
 function browser(options = {}) {
   const storage = options.storage || new Map();
@@ -46,7 +47,7 @@ function browser(options = {}) {
     document.referrer = '';
     window.location.href = 'https://example.test' + window.location.pathname + window.location.search;
     context.localStorage.getItem = () => options.localClickId || '';
-    vm.runInContext(fs.readFileSync(path.join(root, `${base(options.attribution)}/${options.attribution}/_attribution.js`), 'utf8'), context);
+    vm.runInContext(fs.readFileSync(path.join(root, `${dirOf(options.attribution)}/_attribution.js`), 'utf8'), context);
   }
   vm.runInContext(tracking, context);
   return {
@@ -75,7 +76,7 @@ function checkRequest(request, event, id) {
 
 for (const variant of ['2', '5']) {
   test(`funnel ${variant}: no passive starts; input sends one encoded ID`, () => {
-    const page = browser({ pathname: `/${base(variant)}/${variant}/`, clickId: 'pbx+/&?=test' });
+    const page = browser({ pathname: `/${dirOf(variant)}/`, clickId: 'pbx+/&?=test' });
     page.page('pageshow');
     page.visibility();
     assert.equal(page.requests.length, 0);
@@ -91,16 +92,16 @@ for (const variant of ['2', '5']) {
   });
 
   test(`funnel ${variant}: pending start survives navigation until the ID exists`, () => {
-    const landing = browser({ pathname: `/${base(variant)}/${variant}/` });
+    const landing = browser({ pathname: `/${dirOf(variant)}/` });
     landing.event('input');
     landing.tick();
     assert.equal(landing.requests.length, 0);
     const next = browser({
-      pathname: `/${base(variant)}/${variant}/step-1-dob/`, storage: landing.storage, clickId: 'late-id'
+      pathname: `/${dirOf(variant)}/step-1-dob/`, storage: landing.storage, clickId: 'late-id'
     });
     assert.equal(next.requests.length, 1);
     checkRequest(next.requests[0], 'form_start', 'late-id');
-    const back = browser({ pathname: `/${base(variant)}/${variant}/`, storage: landing.storage, clickId: 'late-id' });
+    const back = browser({ pathname: `/${dirOf(variant)}/`, storage: landing.storage, clickId: 'late-id' });
     back.event('change');
     assert.equal(back.requests.length, 0);
   });
@@ -108,7 +109,7 @@ for (const variant of ['2', '5']) {
   for (const source of ['url', 'cookie', 'localStorage', 'saved']) {
     test(`funnel ${variant}: resolves real PostbackX attribution from ${source}`, () => {
       const storage = new Map();
-      const options = { pathname: `/${base(variant)}/${variant}/`, attribution: variant, storage };
+      const options = { pathname: `/${dirOf(variant)}/`, attribution: variant, storage };
       if (source === 'url') options.search = '?click_id=source-id&gclid=wrong-id';
       if (source === 'cookie') options.cookie = '_propel_click_id=source-id';
       if (source === 'localStorage') options.localClickId = 'source-id';
@@ -156,7 +157,7 @@ test('valid autofill submit counts as start, never as form_submit', () => {
 test('deduplicates a click across both funnels but allows a new click after interaction', () => {
   const first = browser({ clickId: 'shared-click' });
   first.event('change');
-  const second = browser({ pathname: '/info/5/', storage: first.storage, clickId: 'shared-click' });
+  const second = browser({ pathname: '/info/05/', storage: first.storage, clickId: 'shared-click' });
   second.event('input');
   assert.equal(second.requests.length, 0);
   const newClick = browser({ storage: first.storage, clickId: 'new-click' });
@@ -184,7 +185,7 @@ test('network failure can retry on the next page without a same-page retry loop'
 });
 
 test('comparison funnels and pages without forms never track starts', () => {
-  for (const pathname of ['/info/dni/2/', '/info/0/', '/qualify/thank-you-2/', '/qualify/20/']) {
+  for (const pathname of ['/info/dni/02/', '/qualify/0/', '/qualify/thank-you-2/', '/qualify/20/']) {
     const page = browser({ pathname, clickId: 'unused' });
     page.event('change');
     assert.equal(page.requests.length, 0);
@@ -260,7 +261,7 @@ for (const variant of ['2', '5']) {
     assert.equal(api.requests.length, 2);
     checkRequest(api.requests[1], 'form_submit', 'api+/&id');
     assert(api.requests[1].init.signal);
-    assert(api.response.location.startsWith(`/${base(variant)}/thank-you-${variant}/`));
+    assert(api.response.location.startsWith(tyOf(variant)));
     assert.equal(api.response.statusCode, 302);
     const payload = JSON.parse(api.requests[0].init.body);
     assert.equal(payload.consent.given, variant === '2');
@@ -354,7 +355,7 @@ for (const variant of ['2', '5']) {
       assert(/^UB-2026-\d{7}$/.test(tags.case_number));
     }
     assert.equal(api.response.statusCode, 302);
-    assert(api.response.location.startsWith(`/${base(variant)}/thank-you-${variant}/`));
+    assert(api.response.location.startsWith(tyOf(variant)));
     assert(!api.requests[0].init.body.includes('postbackx_click_id'));
   });
 }
@@ -548,7 +549,7 @@ test('non-POST requests perform no external requests', async () => {
 
 test('all ten live pages load tracking after attribution with intact GTM and plain phone links', () => {
   for (const variant of ['2', '5']) {
-    const dir = path.join(root, base(variant), variant);
+    const dir = path.join(root, dirOf(variant));
     const files = fs.readdirSync(dir).filter(f => f.endsWith('.html'));
     assert.equal(files.length, 5);
     for (const file of files) {
