@@ -27,6 +27,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="shortcut icon" href="/favicon.ico" />
 <link rel="stylesheet" href="/lp/_shared.css" />
 <link rel="stylesheet" href="/qualify/2/_funnel.css?v=5" />
+<style>
+/* Consent paragraph: same type as the .tcpa-box label in _funnel.css. */
+.tcpa-box .consent-copy{margin:0;font-size:.78rem;color:var(--ink-2);line-height:1.55}
+.tcpa-box .consent-copy a{color:var(--navy);text-decoration:underline}
+.tcpa-box .consent-copy + label{margin-top:8px}
+.funnel-card.compact .tcpa-box .consent-copy{font-size:.72rem;line-height:1.4}
+@media (max-width:560px){.tcpa-box .consent-copy{font-size:.74rem;line-height:1.45}.funnel-card.compact .tcpa-box .consent-copy{font-size:.72rem;line-height:1.4}}
+</style>
 <script defer src="/qualify/2/_attribution.js?v=6"></script>
 <!-- oh-hours: business-hours (Mon-Fri 9:30a-6p ET) open/closed toggle; sets html.oh-closed before paint -->
 <script>(function(){try{var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());var wd,h,m;p.forEach(function(x){if(x.type==='weekday')wd=x.value;else if(x.type==='hour')h=+x.value;else if(x.type==='minute')m=+x.value;});h=h%24;var mins=h*60+m;var days={Mon:1,Tue:1,Wed:1,Thu:1,Fri:1};var f=/[?&]oh=(open|closed)/.exec(location.search);var open=f?f[1]==='open':(days[wd]&&mins>=570&&mins<1080);if(!open)document.documentElement.className=(document.documentElement.className+' oh-closed').trim();}catch(e){}})();</script>
@@ -88,9 +96,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <div class="tcpa-box">
+        <!-- Phone consent. Company name: UtilityBenefits Research LLC. consent_text = #tcpa-text + #tcpa-check-text. -->
+        <p id="tcpa-text" class="consent-copy">By checking this box and clicking "Continue," I provide my electronic signature and expressly consent to receive marketing calls and text messages from UtilityBenefits Research LLC at the telephone number provided, including calls and text messages using automated technology, an automatic telephone dialing system, or prerecorded or artificial voice messages. Consent is not a condition of purchasing any goods or services. Message and data rates may apply. Message frequency may vary. I may revoke my consent at any time by replying STOP to text messages or using another reasonable method. See our <a href="/legal/terms/">Terms</a> and <a href="/legal/privacy/">Privacy Policy</a>.</p>
         <label>
           <input type="checkbox" id="tcpa" name="tcpa" value="1" required />
-          <span id="tcpa-text">By checking this box and clicking the button below, you confirm that you are 18 years of age or older. You agree to the UtilityBenefits.com <a href="/legal/terms/">Terms of Use</a> and <a href="/legal/privacy/">Privacy Policy</a> and provide your express consent to be contacted by UtilityBenefits, its service providers, and marketing partners, and that your information may be shared with and used by such partners to contact you, via telephone calls and text messages, including through the use of an automatic telephone dialing system, artificial or prerecorded voice, and AI-generated voice, at the number you provided, even if your number is listed on any federal or state Do Not Call registry. You understand that these communications may include marketing messages. Consent is not a condition of purchase. Message and data rates may apply. Reply STOP to opt out.</span>
+          <span id="tcpa-check-text">I agree to receive the calls and text messages described above.</span>
         </label>
       </div>
 
@@ -135,7 +145,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="actions split">
         <a href="/info/03/step-3-email/" class="btn-back">&lsaquo; Back</a>
-        <button type="submit" class="btn-continue" id="cta" disabled>Submit</button>
+        <button type="submit" class="btn-continue" id="cta" disabled>Continue</button>
       </div>
 
       <p id="saving-note" role="status" style="display:none;text-align:center;font-size:.9rem;margin:12px 0 0">Saving your details. This can take a few seconds.</p>
@@ -276,7 +286,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     // Consent audit
     $('h_consent_timestamp').value = new Date().toISOString();
-    $('h_consent_text').value = $('tcpa-text').textContent.replace(/\s+/g, ' ').trim();
+    // Phone consent paragraph plus the checkbox line, as shown.
+    $('h_consent_text').value = ($('tcpa-text').textContent + ' ' + $('tcpa-check-text').textContent).replace(/\s+/g, ' ').trim();
 
     $('saving-note').style.display = 'block';
   });
