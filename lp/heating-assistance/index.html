@@ -136,7 +136,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <!-- Form card (single conversion path) -->
-      <form class="lp-form-card" id="lp-form" method="get" action="/info/thank-you/" novalidate>
+      <form class="lp-form-card" id="lp-form" method="get" action="/qualify/thank-you/" novalidate>
         <input type="hidden" name="xxTrustedFormCertUrl" value="" />
         <span class="form-eyebrow">Free Eligibility Check</span>
         <h2>Find heating help in your state</h2>
@@ -348,7 +348,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     // ---------- Form submit interceptor ----------
     // Generate a case number, persist form data in sessionStorage, then
-    // navigate to /info/thank-you/?case=...&zip=...&lp=...&v=...
+    // navigate to /qualify/thank-you/?case=...&zip=...&lp=...&v=...
     // This avoids hitting the 404 placeholder /qualify/submit endpoint
     // until a real backend exists. Form data is preserved for later
     // server-side processing.
@@ -414,7 +414,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           var val = params.get(k);
           if (val) qs.set(k, val);
         });
-        window.location.href = '/info/thank-you/?' + qs.toString();
+        window.location.href = '/qualify/thank-you/?' + qs.toString();
       });
     }
 
