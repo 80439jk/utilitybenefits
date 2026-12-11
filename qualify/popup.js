@@ -1,7 +1,7 @@
 /* ============================================================
    UtilityBenefits — inactivity "Are you still there?" popup
-   Loaded on the live funnels (/qualify/2/ and /qualify/4/,
-   landing + steps) and the thank-you page (/qualify/thank-you/).
+   Loaded on the live funnels (/qualify/2/ and /info/4/,
+   landing + steps) and the thank-you page (/info/thank-you/).
    Single shared file, so every funnel behaves identically.
 
    Behavior mirrors the NBA funnel popup (apply/popup.js) — keep
@@ -39,7 +39,7 @@
   // page keeps the static 1-786-733-0931 line and its Google Forwarding Number
   // tag.
   // Keyed on the Sparrow snippet tag rather than the URL, because DNI pages
-  // have moved between paths (/qualify/dni/ and the live /qualify/2/, /5/);
+  // have moved between paths (/info/dni/ and the live /qualify/2/, /5/);
   // the snippet is present exactly on the pages that have a DNI pool.
   var IS_DNI = !!document.querySelector('script[data-sparrow-pool]');
 

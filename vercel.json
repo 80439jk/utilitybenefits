@@ -41,9 +41,17 @@
     { "source": "/liheap/:state/", "destination": "/electricity/assistance/liheap/:state/", "permanent": true },
     { "source": "/lifeline/", "destination": "/internet/assistance/lifeline/", "permanent": true },
     { "source": "/free-government-phone/", "destination": "/cellphone/assistance/free-government-phone/", "permanent": true },
-    { "source": "/qualify/", "destination": "/qualify/0/", "permanent": true },
-    { "source": "/qualify/submit", "destination": "/qualify/thank-you/", "permanent": false },
-    { "source": "/qualify/submit/", "destination": "/qualify/thank-you/", "permanent": false }
+    { "source": "/qualify/", "destination": "/info/0/", "permanent": true },
+    { "source": "/qualify/0/:path*", "destination": "/info/0/:path*", "permanent": true },
+    { "source": "/qualify/3/:path*", "destination": "/info/3/:path*", "permanent": true },
+    { "source": "/qualify/4/:path*", "destination": "/info/4/:path*", "permanent": true },
+    { "source": "/qualify/5/:path*", "destination": "/info/5/:path*", "permanent": true },
+    { "source": "/qualify/dni/:path*", "destination": "/info/dni/:path*", "permanent": true },
+    { "source": "/qualify/thank-you/:path*", "destination": "/info/thank-you/:path*", "permanent": true },
+    { "source": "/qualify/thank-you-4/:path*", "destination": "/info/thank-you-4/:path*", "permanent": true },
+    { "source": "/qualify/thank-you-5/:path*", "destination": "/info/thank-you-5/:path*", "permanent": true },
+    { "source": "/qualify/submit", "destination": "/info/thank-you/", "permanent": false },
+    { "source": "/qualify/submit/", "destination": "/info/thank-you/", "permanent": false }
   ],
   "headers": [
     {

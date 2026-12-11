@@ -141,7 +141,7 @@ function startServer(state) {
     req.on('end', () => {
       const b = Object.fromEntries(new URLSearchParams(raw));
       state.leads.push(b);
-      const ty = b.dni === '1' ? (b.lp === 'qualify5' ? '/qualify/thank-you-5/' : '/qualify/thank-you-2/') : '/qualify/thank-you/';
+      const ty = b.dni === '1' ? (b.lp === 'qualify5' ? '/info/thank-you-5/' : '/qualify/thank-you-2/') : '/info/thank-you/';
       res.writeHead(302, { location: ty + '?case=UB-2026-TEST001&zip=' + encodeURIComponent(b.zip || '')
         + '&state=' + encodeURIComponent(b.state || '') + '&lp=' + encodeURIComponent(b.lp || '') });
       res.end();

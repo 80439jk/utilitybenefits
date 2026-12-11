@@ -2,7 +2,7 @@
    Queue the first real interaction until UBAttribution resolves click_id.
    form_submit is sent by /api/lead only after the CRM accepts the lead. */
 (function(){
-  var match = /^\/qualify\/(2|5)(?:\/|$)/.exec(window.location.pathname);
+  var match = /^\/(?:qualify|info)\/(2|5)(?:\/|$)/.exec(window.location.pathname);
   var form = document.getElementById('funnel-form');
   if (!match || !form) return;
 

@@ -3,7 +3,7 @@
  * Receives an application/x-www-form-urlencoded POST from
  * /qualify/2/step-4-contact, builds the Caliber payload
  * (consent / contact / attribution / extended), HMAC-signs it, posts it,
- * then 302s to /qualify/thank-you/ with the case# for hydration.
+ * then 302s to /info/thank-you/ with the case# for hydration.
  *
  * Secrets read from env vars — never hardcode:
  *   CALIBER_HMAC_SECRET   HMAC signing secret (from Caliber Partner Guide)
@@ -408,27 +408,27 @@ module.exports = async function handler(req, res) {
 
   // Build redirect URL first — we always redirect, even on Caliber failure.
   // A/B test: funnel 4 (lp='qualify4') gets the NBA-style thank-you page at
-  // /qualify/thank-you-4/; every other funnel keeps the control /qualify/thank-you/.
+  // /info/thank-you-4/; every other funnel keeps the control /info/thank-you/.
   // Funnel 0 (lp='qualify0') is the 10DLC compliance funnel — a clone of funnel 4,
   // so it shares thank-you-4. Sharing keeps the existing GTM triggers and conversion
   // tracking untouched; the funnels stay separable in the CRM through the lp field.
-  // /qualify/2/ and /qualify/5/ run PostbackCalls DNI. They send the normal lp
+  // /qualify/2/ and /info/5/ run PostbackCalls DNI. They send the normal lp
   // (qualify2 / qualify5) plus dni=1, which only picks the thank-you page: they
   // must land on their own thank-you pages, which carry the thank-you DNI pool.
-  // /qualify/thank-you/ is shared with /3/, /4/ and the /lp/ pages, so funnel
+  // /info/thank-you/ is shared with /3/, /4/ and the /lp/ pages, so funnel
   // 2 gets its own /qualify/thank-you-2/. dni is not forwarded to the CRM.
-  // The pre-DNI versions of /2/ and /5/ are kept at /qualify/dni/ for
+  // The pre-DNI versions of /2/ and /5/ are kept at /info/dni/ for
   // comparison and send dni=0, so /5/'s lands on its own pre-DNI thank-you.
   // 'qualify2dni'/'qualify5dni' are older DNI lp values, still routed for any
   // page loaded before the switch.
   function thankYou(extra) {
-    var base = '/qualify/thank-you/';
-    if (b.lp === 'qualify4' || b.lp === 'qualify0') base = '/qualify/thank-you-4/';
-    else if (b.dni === '1') base = b.lp === 'qualify5' ? '/qualify/thank-you-5/' : '/qualify/thank-you-2/';
-    else if (b.dni === '0' && b.lp === 'qualify5') base = '/qualify/dni/thank-you/5/';
-    else if (b.lp === 'qualify5') base = '/qualify/thank-you-5/';  // lean phone-first variant
+    var base = '/info/thank-you/';
+    if (b.lp === 'qualify4' || b.lp === 'qualify0') base = '/info/thank-you-4/';
+    else if (b.dni === '1') base = b.lp === 'qualify5' ? '/info/thank-you-5/' : '/qualify/thank-you-2/';
+    else if (b.dni === '0' && b.lp === 'qualify5') base = '/info/dni/thank-you/5/';
+    else if (b.lp === 'qualify5') base = '/info/thank-you-5/';  // lean phone-first variant
     else if (b.lp === 'qualify2dni') base = '/qualify/thank-you-2/';
-    else if (b.lp === 'qualify5dni') base = '/qualify/thank-you-5/';
+    else if (b.lp === 'qualify5dni') base = '/info/thank-you-5/';
     let url = base + '?case=' + encodeURIComponent(caseNum)
       + '&zip=' + encodeURIComponent(b.zip || '')
       + '&state=' + encodeURIComponent(b.state || '')  // funnel 4 personalizes region from state (no zip collected)
@@ -528,7 +528,7 @@ module.exports = async function handler(req, res) {
   // Debug mode: gated by LEAD_DEBUG_SECRET env var + matching x-debug-secret
   // header. Returns the full Caliber response inline instead of redirecting,
   // for smoke-testing the integration end-to-end. The redirect path (normal
-  // flow) NEVER exposes lead data — only goes to /qualify/thank-you/?case=…
+  // flow) NEVER exposes lead data — only goes to /info/thank-you/?case=…
   const debugSecret = process.env.LEAD_DEBUG_SECRET;
   const isDebug = debugSecret && req.headers['x-debug-secret'] === debugSecret;
   if (isDebug) {

@@ -27,15 +27,15 @@ Allow: /
 Disallow: /qualify/submit
 Disallow: /qualify/submit/
 Disallow: /qualify/result
-Disallow: /qualify/thank-you/
+Disallow: /info/thank-you/
 Disallow: /qualify/thank-you-v2/
 Disallow: /qualify/thank-you-v3/
 Disallow: /qualify/thank-you-2/
-Disallow: /qualify/thank-you-5/
+Disallow: /info/thank-you-5/
 
-# Block /qualify/dni/ — pre-DNI comparison copies of the /2/ and /5/ funnels.
+# Block /info/dni/ — pre-DNI comparison copies of the /2/ and /5/ funnels.
 # Never receives ads or main-site CTAs.
-Disallow: /qualify/dni/
+Disallow: /info/dni/
 
 # Block /preview/ — internal homepage design previews
 Disallow: /preview/
