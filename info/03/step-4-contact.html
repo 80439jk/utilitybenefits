@@ -32,8 +32,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .tcpa-box .consent-copy{margin:0;font-size:.78rem;color:var(--ink-2);line-height:1.55}
 .tcpa-box .consent-copy a{color:var(--navy);text-decoration:underline}
 .tcpa-box .consent-copy + label{margin-top:8px}
-.funnel-card.compact .tcpa-box .consent-copy{font-size:.72rem;line-height:1.4}
-@media (max-width:560px){.tcpa-box .consent-copy{font-size:.74rem;line-height:1.45}.funnel-card.compact .tcpa-box .consent-copy{font-size:.72rem;line-height:1.4}}
+.funnel-card.compact .tcpa-box .consent-copy{font-size:.72rem;line-height:1.25}
+@media (max-width:560px){.tcpa-box .consent-copy{font-size:.74rem;line-height:1.45}.funnel-card.compact .tcpa-box .consent-copy{font-size:.72rem;line-height:1.25}}
 </style>
 <script defer src="/qualify/2/_attribution.js?v=6"></script>
 <!-- oh-hours: business-hours (Mon-Fri 9:30a-6p ET) open/closed toggle; sets html.oh-closed before paint -->
@@ -76,7 +76,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="seg filled"></span>
       </div>
 
-      <h2>Last step: where can a specialist reach you?</h2>
+      <h2>Last step: your name and phone number</h2>
       <p style="text-align:center;margin:-10px auto 16px;font-size:.96rem;line-height:1.42">Next screen: a direct line to a real person.</p>
 
       <!-- TrustedForm cert URL (auto-populated by the script) -->
@@ -97,7 +97,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="tcpa-box">
         <!-- Phone consent. Company name: UtilityBenefits Research LLC. consent_text = #tcpa-text + #tcpa-check-text. -->
-        <p id="tcpa-text" class="consent-copy">By checking this box and clicking "Continue," I provide my electronic signature and expressly consent to receive marketing calls and text messages from UtilityBenefits Research LLC at the telephone number provided, including calls and text messages using automated technology, an automatic telephone dialing system, or prerecorded or artificial voice messages. Consent is not a condition of purchasing any goods or services. Message and data rates may apply. Message frequency may vary. I may revoke my consent at any time by replying STOP to text messages or using another reasonable method. See our <a href="/legal/terms/">Terms</a> and <a href="/legal/privacy/">Privacy Policy</a>.</p>
+        <p id="tcpa-text" class="consent-copy">By checking this box and clicking the button, I provide my electronic signature and expressly consent to receive marketing calls and text messages from UtilityBenefits Research LLC at the telephone number provided, including calls and text messages using automated technology, an automatic telephone dialing system, or prerecorded or artificial voice messages. Consent is not a condition of purchasing any goods or services. Message and data rates may apply. Message frequency may vary. I may revoke my consent at any time by replying STOP to text messages or using another reasonable method. See our <a href="/legal/terms/">Terms</a> and <a href="/legal/privacy/">Privacy Policy</a>.</p>
         <label>
           <input type="checkbox" id="tcpa" name="tcpa" value="1" required />
           <span id="tcpa-check-text">I agree to receive the calls and text messages described above.</span>
@@ -150,8 +150,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <p id="saving-note" role="status" style="display:none;text-align:center;font-size:.9rem;margin:12px 0 0">Saving your details. This can take a few seconds.</p>
 
-      <p class="trust-copy">No credit check. No commitment. 100% free and confidential.</p>
-      <p class="trust-context">Your info is private and secure.</p>
+      <p class="trust-copy">Your info is private and secure. No commitment.</p>
     </form>
 
     <div class="reviewed-by">
