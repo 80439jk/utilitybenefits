@@ -11,7 +11,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<title>Step 4: Contact information — UtilityBenefits</title>
+<title>Step 4: Last step | UtilityBenefits</title>
 <meta name="robots" content="noindex,nofollow" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,11 +29,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="stylesheet" href="/qualify/2/_funnel.css?v=5" />
 <style>
 /* Consent paragraph: same type as the .tcpa-box label in _funnel.css. */
-.tcpa-box .consent-copy{margin:0;font-size:.78rem;color:var(--ink-2);line-height:1.55}
+.tcpa-box .consent-copy{margin:0;font-size:.78rem;color:var(--ink-2);line-height:1.25}
 .tcpa-box .consent-copy a{color:var(--navy);text-decoration:underline}
 .tcpa-box .consent-copy + label{margin-top:8px}
 .funnel-card.compact .tcpa-box .consent-copy{font-size:.72rem;line-height:1.25}
-@media (max-width:560px){.tcpa-box .consent-copy{font-size:.74rem;line-height:1.45}.funnel-card.compact .tcpa-box .consent-copy{font-size:.72rem;line-height:1.25}}
+@media (max-width:560px){.tcpa-box .consent-copy{font-size:.74rem;line-height:1.25}.funnel-card.compact .tcpa-box .consent-copy{font-size:.72rem;line-height:1.25}}
+.funnel-card.compact .tcpa-box label{line-height:1.3}
+/* Inline validation (same pattern as NBA info/03): button always solid,
+   red text under the field plus a red outline on the field or checkbox. */
+.form-error{display:none;color:#c0392b;font-size:.8rem;margin:.4rem 0 0;line-height:1.3}
+.form-error.show{display:block}
+.field input.error,.field input.error:focus{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.15)}
+.tcpa-box input[type=checkbox].error{outline:2px solid #c0392b;outline-offset:2px}
 </style>
 <script defer src="/qualify/2/_attribution.js?v=6"></script>
 <!-- oh-hours: business-hours (Mon-Fri 9:30a-6p ET) open/closed toggle; sets html.oh-closed before paint -->
@@ -76,8 +83,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <span class="seg filled"></span>
       </div>
 
-      <h2>Last step: your name and phone number</h2>
-      <p style="text-align:center;margin:-10px auto 16px;font-size:.96rem;line-height:1.42">Next screen: a direct line to a real person.</p>
+      <h2>Last step, then a direct line to a specialist</h2>
+      <p style="text-align:center;margin:-10px auto 16px;font-size:.96rem;line-height:1.42">We will only call you with your consent.</p>
 
       <!-- TrustedForm cert URL (auto-populated by the script) -->
       <input type="hidden" name="xxTrustedFormCertUrl" id="xxTrustedFormCertUrl" value="" />
@@ -87,12 +94,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="field">
         <label for="first">First name</label>
         <input type="text" id="first" name="first" autocomplete="given-name" required />
+        <p class="form-error" id="first-error" role="alert">Please enter your first name.</p>
       </div>
 
       <div class="field">
         <label for="phone">Phone number</label>
         <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(XXX) XXX-XXXX" required />
-        <p class="v-error" id="phone-error" style="display:none;color:#c0392b;font-size:.8rem;margin:.4rem 0 0;line-height:1.3;"></p>
+        <p class="form-error" id="phone-error" role="alert"></p>
       </div>
 
       <div class="tcpa-box">
@@ -102,6 +110,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <input type="checkbox" id="tcpa" name="tcpa" value="1" required />
           <span id="tcpa-check-text">I agree to receive the calls and text messages described above.</span>
         </label>
+        <p class="form-error" id="tcpa-error" role="alert">Please check the box to continue.</p>
       </div>
 
       <!-- ============ Prior-step values (filled by JS from sessionStorage) ============ -->
@@ -139,13 +148,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- Consent audit fields -->
       <input type="hidden" name="consent_timestamp" id="h_consent_timestamp" />
       <input type="hidden" name="consent_text"      id="h_consent_text" />
-      <input type="hidden" name="lp"  value="qualify2" />
+      <input type="hidden" name="lp"  value="qualify6" />
       <input type="hidden" name="dni" value="1" />
       <input type="hidden" name="v"   value="B" />
 
       <div class="actions split">
-        <a href="/info/03/step-3-email/" class="btn-back">&lsaquo; Back</a>
-        <button type="submit" class="btn-continue" id="cta" disabled>Continue</button>
+        <a href="/qualify/6/step-3-email/" class="btn-back">&lsaquo; Back</a>
+        <button type="submit" class="btn-continue" id="cta">Continue</button>
       </div>
 
       <p id="saving-note" role="status" style="display:none;text-align:center;font-size:.9rem;margin:12px 0 0">Saving your details. This can take a few seconds.</p>
@@ -185,8 +194,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  var first = $('first'), phone = $('phone'), tcpa = $('tcpa'), cta = $('cta');
-  var phoneErr = $('phone-error');
+  var first = $('first'), phone = $('phone'), tcpa = $('tcpa');
+  var firstErr = $('first-error'), phoneErr = $('phone-error'), tcpaErr = $('tcpa-error');
+  function showError(el, errEl, msg){
+    el.classList.add('error');
+    if (msg) errEl.textContent = msg;
+    errEl.classList.add('show');
+  }
+  function clearError(el, errEl){
+    el.classList.remove('error');
+    errEl.classList.remove('show');
+  }
 
   // Strict email check — mirrors NBA: standard pattern PLUS reject consecutive-dot
   // / dot-adjacent-@ typos (e.g. "name@gmal..com", "name.@x.com", "name@.com").
@@ -199,8 +217,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   // Email comes from step 3. /api/lead silently drops a lead with a missing or
   // bad email, so send the visitor back rather than lose it.
-  function savedEmail(){ return (sessionStorage.getItem('ub2d_email') || '').trim(); }
-  if (!emailValid(savedEmail())) { location.replace('/info/03/step-3-email/'); return; }
+  function savedEmail(){ return (sessionStorage.getItem('ub6_email') || '').trim(); }
+  if (!emailValid(savedEmail())) { location.replace('/qualify/6/step-3-email/'); return; }
 
   // US area-code allowlist (50 states + DC only) — kept IN LOCKSTEP with the
   // server copy in /api/lead.js, qualify/4/step-3-phone-tcpa, and NBA.
@@ -218,13 +236,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // Re-hydrate this step's editable fields from sessionStorage
   ['first','phone'].forEach(function(name){
     var el = $(name);
-    if (el) el.value = sessionStorage.getItem('ub2d_' + name) || '';
+    if (el) el.value = sessionStorage.getItem('ub6_' + name) || '';
     if (el) el.addEventListener('input', function(){
-      sessionStorage.setItem('ub2d_' + name, el.value);
-      check();
+      sessionStorage.setItem('ub6_' + name, el.value);
+      check(false);
     });
   });
-  tcpa.addEventListener('change', check);
+  tcpa.addEventListener('change', function(){ if (tcpa.checked) clearError(tcpa, tcpaErr); });
+  first.addEventListener('blur', function(){ if (first.value.trim()) clearError(first, firstErr); });
+  phone.addEventListener('blur', function(){ if (phone.value) check(false, true); });
 
   // Phone auto-format. If user pastes an 11-digit US number with leading 1
   // (e.g. 17867330931), drop the country-code digit so 813 becomes the area
@@ -237,36 +257,47 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     else if (v.length >= 4) v = '('+v.slice(0,3)+') '+v.slice(3);
     else if (v.length >= 1) v = '('+v;
     phone.value = v;
-    sessionStorage.setItem('ub2d_phone', v);
-    check();
+    sessionStorage.setItem('ub6_phone', v);
+    check(false);
   });
 
-  function check(){
+  // Button stays solid. While typing, errors clear as soon as a field is
+  // fixed and a full 10-digit phone is checked live. On submit (or phone blur)
+  // every problem shows inline: red text under the field, red outline on it.
+  function check(onSubmit, phoneOnly){
     var digits = phone.value.replace(/\D/g,'');
     var phoneProb = validatePhone(digits);
-    cta.disabled = !(first.value.trim() && !phoneProb && tcpa.checked);
-    // Surface field errors only once the user has entered something evaluable.
-    if (digits.length === 10 && phoneProb) { phoneErr.textContent = phoneProb; phoneErr.style.display = 'block'; }
-    else phoneErr.style.display = 'none';
+    if (!phoneProb) clearError(phone, phoneErr);
+    else if (onSubmit || phoneOnly || digits.length === 10) {
+      showError(phone, phoneErr, digits.length ? phoneProb : 'Please enter your phone number.');
+    }
+    if (phoneOnly) return !phoneProb;
+    if (first.value.trim()) clearError(first, firstErr);
+    else if (onSubmit) showError(first, firstErr);
+    if (tcpa.checked) clearError(tcpa, tcpaErr);
+    else if (onSubmit) showError(tcpa, tcpaErr);
+    return !!(first.value.trim() && !phoneProb && tcpa.checked);
   }
 
   // On submit, populate ALL hidden fields from sessionStorage + UBAttribution
   document.getElementById('funnel-form').addEventListener('submit', function(e){
-    // Final gate (covers Enter-key submits that bypass the disabled button)
-    if (!(first.value.trim()
-          && !validatePhone(phone.value.replace(/\D/g,'')) && tcpa.checked)) {
-      e.preventDefault(); check(); return;
+    // Final gate: show every problem inline and stay on the page.
+    if (!check(true)) {
+      e.preventDefault();
+      var firstBad = document.querySelector('#funnel-form .error');
+      if (firstBad) firstBad.focus();
+      return;
     }
     if (!emailValid(savedEmail())) {
-      e.preventDefault(); location.replace('/info/03/step-3-email/'); return;
+      e.preventDefault(); location.replace('/qualify/6/step-3-email/'); return;
     }
 
     // Prior-step values
     var carry = {
-      h_intent:  sessionStorage.getItem('ub2d_intent')   || '',
-      h_state:   sessionStorage.getItem('ub2d_state')    || '',
-      h_dob:     sessionStorage.getItem('ub2d_dob')      || '',
-      h_zip:     sessionStorage.getItem('ub2d_zip')      || '',
+      h_intent:  sessionStorage.getItem('ub6_intent')   || '',
+      h_state:   sessionStorage.getItem('ub6_state')    || '',
+      h_dob:     sessionStorage.getItem('ub6_dob')      || '',
+      h_zip:     sessionStorage.getItem('ub6_zip')      || '',
       h_email:   savedEmail()
     };
     Object.keys(carry).forEach(function(id){ $(id).value = carry[id]; });
@@ -293,7 +324,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   // Back button after a submit: clear the saving note.
   window.addEventListener('pageshow', function(){ $('saving-note').style.display = 'none'; });
 
-  check();
+  check(false);
 })();
 </script>
 

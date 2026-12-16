@@ -424,6 +424,7 @@ module.exports = async function handler(req, res) {
   function thankYou(extra) {
     var base = '/qualify/thank-you/';
     if (b.lp === 'qualify4' || b.lp === 'qualify0') base = '/qualify/thank-you-4/';
+    else if (b.lp === 'qualify6') base = '/qualify/thank-you-6/';  // lean variant (was /info/03/)
     else if (b.dni === '1') base = b.lp === 'qualify5' ? '/qualify/thank-you-5/' : '/qualify/thank-you-2/';
     else if (b.dni === '0' && b.lp === 'qualify5') base = '/qualify/dni/thank-you/5/';
     else if (b.lp === 'qualify5') base = '/qualify/thank-you-5/';  // lean phone-first variant
@@ -518,7 +519,7 @@ module.exports = async function handler(req, res) {
   // the PBX postback run concurrently, each bounded to two seconds, so the
   // 10DLC deposit does not add serial delay. A failure never blocks redirect.
   if (statusCode >= 200 && statusCode < 300 && leadId &&
-      b.dni === '1' && (b.lp === 'qualify2' || b.lp === 'qualify5')) {
+      b.dni === '1' && (b.lp === 'qualify2' || b.lp === 'qualify5' || b.lp === 'qualify6')) {
     await Promise.allSettled([
       sendFormSubmitPostback(b.postbackx_click_id),
       sendCallerEnrichment(callerEnrichmentPayload(b, payload))

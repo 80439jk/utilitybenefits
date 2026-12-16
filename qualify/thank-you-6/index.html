@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WRGCMJLR');</script>
+<!-- End Google Tag Manager -->
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Thank you. Call a specialist now | UtilityBenefits</title>
+<meta name="description" content="Thanks for your request. Call a specialist now to go over options for your utility bills." />
+<meta name="robots" content="noindex,nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="stylesheet" href="/lp/_shared.css" />
+<style>
+  /* Thank-you-specific extensions on top of /lp/_shared.css */
+
+  .ty-hero{
+    background:linear-gradient(180deg,var(--emerald-soft) 0%,#F4FAF6 60%,#fff 100%);
+    border-bottom:1px solid var(--line);
+    padding:22px 0 30px;text-align:center;
+  }
+
+  /* compact success pill */
+  .ty-success{
+    display:inline-flex;align-items:center;gap:9px;
+    background:#fff;border:1px solid #C0DFCE;
+    padding:6px 14px 6px 7px;border-radius:999px;
+    font-size:.78rem;font-weight:700;color:var(--emerald-deep);
+    margin-bottom:14px;letter-spacing:.04em;text-transform:uppercase;
+    box-shadow:0 2px 8px rgba(14,142,92,.12);
+  }
+  .ty-success .check{
+    width:20px;height:20px;border-radius:50%;background:var(--emerald);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .ty-success .check svg{width:11px;height:11px;color:#fff}
+
+  .ty-hero h1{
+    font-family:'DM Sans','Inter',system-ui,sans-serif;font-weight:700;color:var(--ink);
+    font-size:clamp(1.6rem,5vw,2rem);margin:0 0 8px;line-height:1.1;letter-spacing:-.02em;
+  }
+  .ty-hero .sub{
+    color:var(--ink-2);font-size:clamp(.95rem,2.4vw,1rem);
+    margin:0 auto 16px;max-width:540px;
+  }
+  .ty-hero .sub strong{color:var(--ink);font-weight:600}
+  /* The specialist line is the headline on this page: larger and bolder. */
+  .ty-hero h1.ty-lead{
+    font-size:clamp(1.35rem,4.4vw,1.7rem);font-weight:800;line-height:1.2;
+    letter-spacing:-.015em;max-width:540px;margin:0 auto 16px;
+  }
+
+  /* Compact horizontal case-number bar */
+  .ty-case-bar{
+    display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:#fff;border:1.5px solid var(--navy);border-radius:6px;
+    padding:9px 16px;margin-bottom:18px;font-size:.92rem;
+  }
+  .ty-case-bar .lbl{
+    color:var(--muted);font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  }
+  .ty-case-bar .num{
+    font-family:'DM Sans','Inter',system-ui,sans-serif;font-size:1.1rem;font-weight:700;
+    color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:.03em;
+  }
+  .ty-case-bar .meta{
+    color:var(--muted);font-size:.8rem;
+    border-left:1px solid var(--line);padding-left:10px;
+  }
+  .ty-case-bar .meta strong{color:var(--ink);font-weight:600}
+  @media(max-width:520px){
+    .ty-case-bar{flex-direction:column;gap:4px;padding:10px 14px}
+    .ty-case-bar .meta{border-left:0;padding-left:0}
+  }
+
+  /* Action eyebrow + tap-line */
+  .ty-call-eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    background:#FBE9E7;color:var(--crimson);
+    font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:5px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .ty-call-eyebrow .pulse{
+    display:inline-block;width:7px;height:7px;background:var(--crimson);border-radius:50%;
+    animation:pulse-r 1.4s infinite;
+  }
+  @keyframes pulse-r{
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:.45;transform:scale(.85)}
+  }
+  /* Business-hours toggle (html.oh-closed set pre-paint by the inline head script).
+     Open = Mon-Fri 9:30a-6p ET: bigger/ring pulses. Closed: text swaps, no pulse. */
+  .lp-utility .left::before{width:10px;height:10px;box-shadow:0 0 0 0 rgba(14,142,92,.78);animation:ty-live-pulse 1.6s ease-out infinite}
+  @keyframes ty-live-pulse{0%{box-shadow:0 0 0 0 rgba(14,142,92,.78)}70%{box-shadow:0 0 0 12px rgba(14,142,92,0)}100%{box-shadow:0 0 0 0 rgba(14,142,92,0)}}
+  .lp-utility .left .hrs-closed{display:none}
+  html.oh-closed .lp-utility .left .hrs-open{display:none}
+  html.oh-closed .lp-utility .left .hrs-closed{display:inline}
+  html.oh-closed .lp-utility .left::before{background:#9CA8B5;animation:none;box-shadow:none}
+  .ty-call-eyebrow .pulse{width:9px;height:9px;box-shadow:0 0 0 0 rgba(211,47,47,.55);animation:ty-ring 1.5s ease-out infinite}
+  @keyframes ty-ring{0%{box-shadow:0 0 0 0 rgba(211,47,47,.55)}70%{box-shadow:0 0 0 9px rgba(211,47,47,0)}100%{box-shadow:0 0 0 0 rgba(211,47,47,0)}}
+  .ty-call-eyebrow .hrs-closed{display:none}
+  html.oh-closed .ty-call-eyebrow .hrs-open{display:none}
+  html.oh-closed .ty-call-eyebrow .hrs-closed{display:inline}
+  .ty-action-line{
+    font-family:'DM Sans','Inter',system-ui,sans-serif;font-weight:600;font-size:1.05rem;
+    color:var(--ink);margin-bottom:14px;letter-spacing:-.012em;
+  }
+
+  /* The big phone button */
+  .ty-phone-button{
+    display:inline-flex;flex-direction:column;align-items:center;
+    background:var(--emerald);color:#fff;
+    padding:14px 36px 12px;border-radius:8px;
+    font-family:'DM Sans','Inter',system-ui,sans-serif;font-weight:700;text-decoration:none;
+    box-shadow:0 8px 28px rgba(14,142,92,.42);
+    transition:background .15s,transform .1s;
+    font-variant-numeric:tabular-nums;margin-bottom:14px;
+  }
+  .ty-phone-button:hover{background:var(--emerald-deep);text-decoration:none;color:#fff}
+  .ty-phone-button:active{transform:translateY(1px)}
+  .ty-phone-button .label{
+    font-family:'Inter',sans-serif;font-size:.7rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px;opacity:.85;
+  }
+  .ty-phone-button .num{font-size:2rem;line-height:1;letter-spacing:-.018em}
+  @media(max-width:560px){.ty-phone-button .num{font-size:1.7rem}}
+
+  .ty-availability{
+    display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center;
+    color:var(--muted);font-size:.84rem;
+  }
+  .ty-availability strong{color:var(--ink);font-weight:600}
+  .ty-availability .sep{color:var(--line-strong)}
+  @media(max-width:520px){.ty-availability{font-size:.8rem;gap:8px}.ty-availability .sep{display:none}}
+
+  /* What case manager helps with */
+  .ty-helps{
+    padding:32px 0;background:var(--bg);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .ty-helps h2{
+    font-family:'DM Sans','Inter',system-ui,sans-serif;font-size:1.2rem;
+    color:var(--ink);margin:0 0 18px;text-align:center;letter-spacing:-.012em;
+  }
+  .ty-helps-list{
+    max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);
+    border-radius:8px;padding:6px 0;
+  }
+  .ty-helps-list .item{
+    display:flex;gap:13px;padding:13px 22px;border-bottom:1px solid var(--line);
+  }
+  .ty-helps-list .item:last-child{border-bottom:0}
+  .ty-helps-list .icon{
+    flex-shrink:0;width:26px;height:26px;border-radius:6px;
+    background:var(--emerald-soft);color:var(--emerald-deep);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;
+  }
+  .ty-helps-list .text{font-size:.92rem;line-height:1.5;color:var(--ink-2)}
+  .ty-helps-list .text strong{color:var(--ink);display:block;margin-bottom:2px;font-weight:600}
+
+
+  /* Trust strip */
+  .ty-trust{padding:24px 0;background:var(--bg);border-top:1px solid var(--line)}
+  .ty-trust-row{
+    display:flex;justify-content:space-around;flex-wrap:wrap;gap:16px;text-align:center;
+  }
+  .ty-trust-row .item{flex:1;min-width:140px}
+  .ty-trust-row .num{
+    font-family:'DM Sans','Inter',system-ui,sans-serif;font-size:1.05rem;font-weight:700;
+    color:var(--ink);display:block;letter-spacing:-.012em;
+  }
+  .ty-trust-row .lbl{color:var(--muted);font-size:.76rem;display:block;margin-top:2px}
+</style>
+<!-- oh-hours: business-hours (Mon-Fri 9:30a-6p ET) open/closed toggle; sets html.oh-closed before paint -->
+<script>(function(){try{var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());var wd,h,m;p.forEach(function(x){if(x.type==='weekday')wd=x.value;else if(x.type==='hour')h=+x.value;else if(x.type==='minute')m=+x.value;});h=h%24;var mins=h*60+m;var days={Mon:1,Tue:1,Wed:1,Thu:1,Fri:1};var f=/[?&]oh=(open|closed)/.exec(location.search);var open=f?f[1]==='open':(days[wd]&&mins>=570&&mins<1080);if(!open)document.documentElement.className=(document.documentElement.className+' oh-closed').trim();}catch(e){}})();</script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WRGCMJLR"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+
+<!-- Top utility bar -->
+<div class="lp-utility">
+  <div class="container row">
+    <span class="left"><span class="hrs-open"><strong>Live</strong> &mdash; agents available now</span><span class="hrs-closed">Call M-F 9:30am&ndash;6pm ET</span></span>
+    <span class="right"><a href="tel:+17867330931">1-786-733-0931</a></span>
+  </div>
+</div>
+
+<!-- Stripped header -->
+<header class="lp-header">
+  <div class="container">
+    <span class="lp-logo"><span class="mark">UB</span> UtilityBenefits</span>
+    <a href="tel:+17867330931" class="phone">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.23 15.26l-2.54-.29a1.99 1.99 0 0 0-1.64.57l-1.84 1.84a15.045 15.045 0 0 1-6.59-6.59l1.85-1.85c.43-.43.64-1.03.57-1.64l-.29-2.52a2.001 2.001 0 0 0-1.99-1.77H5.03c-1.13 0-2.07.94-2 2.07.53 8.54 7.36 15.36 15.89 15.89 1.13.07 2.07-.87 2.07-2v-1.73c.01-1.01-.75-1.86-1.76-1.98z"/></svg>
+      1-786-733-0931
+    </a>
+  </div>
+</header>
+
+<!-- ============================================================
+     ABOVE-THE-FOLD HERO
+     Order: success badge → h1 → sub → case# bar → phone CTA → hours
+     ============================================================ -->
+<section class="ty-hero">
+  <div class="container-narrow">
+
+    <span class="ty-success">
+      <span class="check">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </span>
+      Request received
+    </span>
+
+    <h1 class="ty-lead" id="ty-state-line">A specialist is ready to go over options in your state and help you take the next step.</h1>
+
+    <!-- Action eyebrow + phone CTA -->
+    <div>
+      <span class="ty-call-eyebrow"><span class="pulse hrs-open"></span><span class="hrs-open">Agent waiting &mdash; call now</span><span class="hrs-closed">Agents available M-F 9:30am&ndash;6pm ET</span></span>
+      <a href="tel:+17867330931" class="ty-phone-button" id="ty-call-cta">
+        <span class="label">Call a specialist</span>
+        <span class="num">1-786-733-0931</span>
+      </a>
+    </div>
+
+    <div class="ty-availability">
+      <span><strong>~4 min</strong> avg call</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- What a specialist will help with -->
+<section class="ty-helps">
+  <div class="container-narrow">
+    <h2>What a specialist will help with</h2>
+    <div class="ty-helps-list">
+      <div class="item">
+        <div class="icon">1</div>
+        <div class="text">Talk through your bills (energy, internet, phone).</div>
+      </div>
+      <div class="item">
+        <div class="icon">2</div>
+        <div class="text">See what options fit your state and household.</div>
+      </div>
+      <div class="item">
+        <div class="icon">3</div>
+        <div class="text">Get connected with the right provider while you're on the phone.</div>
+      </div>
+      <div class="item">
+        <div class="icon">4</div>
+        <div class="text">Ask anything. The call is free.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust strip -->
+<section class="ty-trust">
+  <div class="container-narrow">
+    <div class="ty-trust-row">
+      <div class="item"><span class="num">100%</span><span class="lbl">Free service</span></div>
+      <div class="item"><span class="num">Independent</span><span class="lbl">Not a government agency</span></div>
+      <div class="item"><span class="num">Encrypted</span><span class="lbl">Your info stays secure</span></div>
+      <div class="item"><span class="num">No spam</span><span class="lbl">Your info stays private</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Mobile sticky bottom call bar -->
+<div class="lp-sticky-call" role="region" aria-label="Call a specialist">
+  <div class="meta"></div>
+  <a href="tel:+17867330931" class="call" id="ty-call-sticky">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.23 15.26l-2.54-.29a1.99 1.99 0 0 0-1.64.57l-1.84 1.84a15.045 15.045 0 0 1-6.59-6.59l1.85-1.85c.43-.43.64-1.03.57-1.64l-.29-2.52a2.001 2.001 0 0 0-1.99-1.77H5.03c-1.13 0-2.07.94-2 2.07.53 8.54 7.36 15.36 15.89 15.89 1.13.07 2.07-.87 2.07-2v-1.73c.01-1.01-.75-1.86-1.76-1.98z"/></svg>
+    Call 1-786-733-0931
+  </a>
+</div>
+
+<!-- TCPA footer -->
+<footer class="lp-footer">
+  <div class="container">
+    <p class="lp-tcpa">
+      <strong>TCPA notice.</strong> By submitting your information, you consented to receive autodialed and pre-recorded calls and SMS messages from UtilityBenefits.com and its partner network at the phone number you provided, including for marketing purposes. Reply STOP to opt out at any time. See our <a href="/legal/privacy/">Privacy Policy</a> and <a href="/legal/tcpa/">TCPA Notice</a>.
+    </p>
+    <p class="lp-tcpa">
+      UtilityBenefits.com is an independent comparison and information service operated by UtilityBenefits Research LLC. We are not a government agency and not affiliated with the FCC, USAC, the Lifeline program, LIHEAP, Medicaid, or any other federal or state program.
+    </p>
+    <div class="copyright">
+      <span>&copy; 2026 UtilityBenefits Research LLC. All rights reserved.</span>
+      <span class="legal-links">
+        <a href="/legal/privacy/">Privacy</a>
+        <a href="/legal/terms/">Terms</a>
+        <a href="/legal/tcpa/">TCPA</a>
+        <a href="/legal/do-not-sell/">Do Not Sell My Info</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Hydrate from URL params (case, zip, lp, v, utm_*).
+  // If no case param, generate one (so direct hits still look right).
+  (function(){
+    var params = new URLSearchParams(window.location.search);
+
+    // Case number
+    var caseNum = params.get('case');
+    if (!caseNum || !/^UB-2026-\d{7}$/.test(caseNum)) {
+      var seed = Date.now() % 1000000;
+      var rand = Math.floor(Math.random() * 9000) + 1000;
+      var n = String(seed).padStart(4,'0') + String(rand).slice(-3);
+      n = n.slice(-7);
+      caseNum = 'UB-2026-' + n;
+    }
+    ['ty-case-number','ty-case-inline','ty-case-sticky'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.textContent = caseNum;
+    });
+
+    // Filed time
+    var now = new Date();
+    var hh = now.getHours();
+    var mm = String(now.getMinutes()).padStart(2,'0');
+    var ampm = hh >= 12 ? 'PM' : 'AM';
+    var hh12 = hh % 12 || 12;
+    var t = document.getElementById('ty-filed-time');
+    if (t) t.textContent = hh12 + ':' + mm + ' ' + ampm + ' ET';
+
+    // GA4 / dataLayer
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      'event': 'lp_thank_you_view',
+      'design': 'd_navy_emerald',
+      'case_number': caseNum,
+      'lp_slug': params.get('lp') || '',
+      'lp_variant': params.get('v') || sessionStorage.getItem('lp_v') || 'A',
+      'utm_source': params.get('utm_source') || '',
+      'utm_medium': params.get('utm_medium') || '',
+      'utm_campaign': params.get('utm_campaign') || ''
+    });
+
+    // Phone-click tracking
+    document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
+      a.addEventListener('click', function(){
+        window.dataLayer.push({
+          'event': 'lp_thank_you_call',
+          'case_number': caseNum,
+          'cta_location': a.id || 'header_or_footer'
+        });
+      });
+    });
+
+    try { sessionStorage.setItem('ub_case', caseNum); } catch(e) {}
+  })();
+</script>
+
+<!-- Attach the lead to THIS page's DNI session.
+     The thank-you page runs on its own pool (26e71048), so the tags captured on
+     the funnel steps live on a different session and do not reach a call placed
+     from here. Most calls come from this page, so without this the buyer sees
+     no form data. -->
+<script>
+(function(){
+  var PREFIX = 'ub6_';
+  var DEFAULT_LP = 'qualify6';
+
+  var params = new URLSearchParams(window.location.search);
+  function stored(key){
+    try { return sessionStorage.getItem(PREFIX + key) || ''; } catch(e){ return ''; }
+  }
+  // sessionStorage first (what the visitor actually typed), URL param as the
+  // fallback for a visitor who landed here directly. String() because a numeric
+  // ZIP would otherwise reach buyer macros as a number.
+  function val(key, param){
+    var v = stored(key) || (param ? params.get(param) : '') || '';
+    return String(v).trim();
+  }
+
+  // PostbackX/Propel click_id. This page does not load _attribution.js (that
+  // would record a bogus first touch), so resolve it from the same sources:
+  // the funnel's attribution blob, the URL, then PropelDirect's own cookie
+  // (path=/, 30 days) and its localStorage backup.
+  function cookie(name){
+    var parts = ('; ' + document.cookie).split('; ' + name + '=');
+    return parts.length === 2 ? parts.pop().split(';').shift() : '';
+  }
+  // The cookie is used only when its _propel_attribution_key matches the ad
+  // click the funnel recorded (attr_key); otherwise it is a previous ad's
+  // click. localStorage carries no key, so it is used only without one.
+  function clickId(){
+    var v = '', key = '';
+    try {
+      var a = JSON.parse(sessionStorage.getItem(PREFIX + 'attr') || '{}') || {};
+      v = a.click_id || ''; key = a.attr_key || '';
+    } catch (e) {}
+    if (!v) v = params.get('click_id') || '';
+    if (!v) {
+      var c = cookie('_propel_click_id'), ck = cookie('_propel_attribution_key');
+      try { ck = decodeURIComponent(ck); } catch (e) {}
+      if (c && (!key || ck === key)) v = c;
+    }
+    if (!v && !key) { try { v = localStorage.getItem('_propel_click_id') || ''; } catch (e) {} }
+    return String(v || '').trim();
+  }
+
+  // Acknowledged send (qualify/ATTRIBUTION-FIX-PLAN.md, UB-2). Done only when
+  // Sparrow.enrich(data, cb) calls back without an error, i.e. the session
+  // write was committed; a rejected validate or failed fetch retries with
+  // backoff. Before the snippet has a session, enrich() calls back null without
+  // sending ("init() sends them"), so that call only stores the tags and the
+  // acknowledged send waits for a session id. The form data and the click_id
+  // are both needed: a click_id that arrives after the form data was
+  // acknowledged triggers one more acknowledged send.
+  var formAcked = false, ackedCid = '', inFlight = false, attempt = 0;
+  var retryTimer = null, primedKey = '', MAX_ATTEMPTS = 20;
+  function hasSession(){
+    // Older snippets without getSessionId: fall back to "initialised".
+    if (typeof Sparrow.getSessionId !== 'function') return true;
+    try { return !!Sparrow.getSessionId(); } catch (e) { return false; }
+  }
+  function payload(){
+    var cid = clickId();
+    var data = {
+      first_name: val('first'),
+      last_name:  val('last'),
+      email:      val('email'),
+      phone:      val('phone'),
+      zip:        val('zip', 'zip'),
+      state:      val('state', 'state'),
+      dob:        val('dob'),
+      intent:     val('intent'),
+      citizen:    val('citizen'),
+      addr:       val('addr'),
+      city:       val('city'),
+      income:     val('income'),
+      employ:     val('employ'),
+      click_id:   cid,
+      lp:         val('lp', 'lp') || DEFAULT_LP
+    };
+    // Never overwrite a value already on the session with an empty string.
+    // `lead_id` and `case` are deliberately not sent: lead_id is a reserved tag
+    // key and would be stripped server-side.
+    Object.keys(data).forEach(function(k){ if (!data[k]) delete data[k]; });
+    return data;
+  }
+  function done(){ return formAcked && !!ackedCid; }
+  function send(){
+    if (done() || inFlight || retryTimer || attempt >= MAX_ATTEMPTS) return done();
+    if (!(window.Sparrow && Sparrow.enrich)) return false;
+    var data = payload();
+    var cid = data.click_id || '';
+    if (!Object.keys(data).length) return false;
+    if (formAcked && (!cid || cid === ackedCid)) return false; // nothing new
+    if (!hasSession()) {
+      var key = JSON.stringify(data);
+      if (primedKey !== key) { primedKey = key; Sparrow.enrich(data); }
+      return false;
+    }
+    inFlight = true;
+    try {
+      Sparrow.enrich(data, function(err){
+        inFlight = false;
+        if (!err) { formAcked = true; if (cid) ackedCid = cid; return; }
+        attempt++;
+        if (attempt >= MAX_ATTEMPTS) return;
+        retryTimer = setTimeout(function(){ retryTimer = null; send(); },
+                                Math.min(30000, 1000 * Math.pow(2, attempt)));
+      });
+    } catch (e) {
+      inFlight = false;
+    }
+    return false;
+  }
+
+  // The snippet is loaded async, so it may not have defined window.Sparrow yet,
+  // and a direct-flow click_id can arrive after the page loads. There is no
+  // form interaction on this page to piggyback on, so watch for the page's
+  // lifetime until both are acknowledged or the retry budget is spent.
+  send();
+  var watch = setInterval(function(){
+    if (send() || attempt >= MAX_ATTEMPTS) clearInterval(watch);
+  }, 250);
+  window.addEventListener('pagehide', send);
+  document.addEventListener('visibilitychange', send);
+})();
+</script>
+
+<!-- Inactivity popup ("Before you go...") — dedicated call line -->
+<script src="/qualify/popup.js?v=8"></script>
+</body>
+</html>
