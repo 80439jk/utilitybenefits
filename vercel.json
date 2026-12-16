@@ -43,7 +43,13 @@
     { "source": "/free-government-phone/", "destination": "/cellphone/assistance/free-government-phone/", "permanent": true },
     { "source": "/qualify/", "destination": "/qualify/0/", "permanent": true },
     { "source": "/qualify/submit", "destination": "/qualify/thank-you/", "permanent": false },
-    { "source": "/qualify/submit/", "destination": "/qualify/thank-you/", "permanent": false }
+    { "source": "/qualify/submit/", "destination": "/qualify/thank-you/", "permanent": false },
+    { "source": "/info/03/", "destination": "/qualify/6/", "permanent": false },
+    { "source": "/info/03/step-1-dob/", "destination": "/qualify/6/step-1-dob/", "permanent": false },
+    { "source": "/info/03/step-2-zip/", "destination": "/qualify/6/step-2-zip/", "permanent": false },
+    { "source": "/info/03/step-3-email/", "destination": "/qualify/6/step-3-email/", "permanent": false },
+    { "source": "/info/03/step-4-contact/", "destination": "/qualify/6/step-4-contact/", "permanent": false },
+    { "source": "/info/03/:path*", "destination": "/qualify/6/", "permanent": false }
   ],
   "headers": [
     {

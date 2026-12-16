@@ -59,7 +59,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main class="funnel-main">
   <div class="container">
 
-    <form class="funnel-card" id="funnel-form" method="get" action="/info/03/step-1-dob/" novalidate>
+    <form class="funnel-card" id="funnel-form" method="get" action="/qualify/6/step-1-dob/" novalidate>
       <h1>Help paying your electric or utility bill?</h1>
       <p class="lede"><strong>Start with a free 60-second check.</strong> No SSN needed, no commitment.</p>
 
@@ -284,22 +284,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   form.addEventListener('submit', function(){
     var intents = Array.from(form.querySelectorAll('input[name=intent]:checked')).map(function(i){return i.value}).join(',');
     try {
-      sessionStorage.setItem('ub2d_intent', intents);
-      sessionStorage.setItem('ub2d_state', stateSel.value);
+      sessionStorage.setItem('ub6_intent', intents);
+      sessionStorage.setItem('ub6_state', stateSel.value);
     } catch(e){}
   });
 
   // On return to this landing (Back button, incl. bfcache restore): reset the
   // State selector so the user must reselect — which re-fires the auto-advance.
   // Without this, a bfcache-restored page keeps the old selection but never
-  // advances, stranding the user with no way forward. Clearing ub2d_state keeps
+  // advances, stranding the user with no way forward. Clearing ub6_state keeps
   // sessionStorage in sync with the reset UI.
   window.addEventListener('pageshow', function(e){
     advanceGen++;
     advanceFired = false;
     userTouched = false;
     stateSel.value = '';
-    try { sessionStorage.removeItem('ub2d_state'); } catch(err){}
+    try { sessionStorage.removeItem('ub6_state'); } catch(err){}
   });
 })();
 </script>
