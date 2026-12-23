@@ -326,6 +326,10 @@ module.exports = async function handler(req, res) {
   // extended.case_number) and the request headers (as x-request-id).
   const caseNum = genCaseNumber();
 
+  // /save/01/ is the savings funnel: people who pay their bills and want a
+  // lower price. Never tag them as behind on bills or wanting assistance.
+  const isSavings = b.lp === 'qualify7';
+
   const payload = {
     consent: {
       given: bool(b.tcpa) === true,
@@ -378,11 +382,11 @@ module.exports = async function handler(req, res) {
       employment_status:             mapEmployment(b.employ),
 
       // Utilities / intent
-      utility_behind_types:               mapIntentToUtilities(b.intent, b.lp),
-      interested_in_assistance_programs:  true,
+      utility_behind_types:               isSavings ? [] : mapIntentToUtilities(b.intent, b.lp),
+      interested_in_assistance_programs:  !isSavings,
 
       // Intent (high-level)
-      primary_interest: mapIntentToPrimaryInterest(b.intent),
+      primary_interest: isSavings ? ['other'] : mapIntentToPrimaryInterest(b.intent),
 
       // Address detail (above what fits in contact.*)
       address_line_1: nullable(b.addr),
@@ -425,6 +429,7 @@ module.exports = async function handler(req, res) {
     var base = '/qualify/thank-you/';
     if (b.lp === 'qualify4' || b.lp === 'qualify0') base = '/qualify/thank-you-4/';
     else if (b.lp === 'qualify6') base = '/qualify/thank-you-6/';  // lean variant (was /info/03/)
+    else if (b.lp === 'qualify7') base = '/save/thank-you-01/';  // savings funnel
     else if (b.dni === '1') base = b.lp === 'qualify5' ? '/qualify/thank-you-5/' : '/qualify/thank-you-2/';
     else if (b.dni === '0' && b.lp === 'qualify5') base = '/qualify/dni/thank-you/5/';
     else if (b.lp === 'qualify5') base = '/qualify/thank-you-5/';  // lean phone-first variant
@@ -519,7 +524,7 @@ module.exports = async function handler(req, res) {
   // the PBX postback run concurrently, each bounded to two seconds, so the
   // 10DLC deposit does not add serial delay. A failure never blocks redirect.
   if (statusCode >= 200 && statusCode < 300 && leadId &&
-      b.dni === '1' && (b.lp === 'qualify2' || b.lp === 'qualify5' || b.lp === 'qualify6')) {
+      b.dni === '1' && (b.lp === 'qualify2' || b.lp === 'qualify5' || b.lp === 'qualify6' || b.lp === 'qualify7')) {
     await Promise.allSettled([
       sendFormSubmitPostback(b.postbackx_click_id),
       sendCallerEnrichment(callerEnrichmentPayload(b, payload))
