@@ -366,7 +366,11 @@ module.exports = async function handler(req, res) {
       consent_ad_user_data:       bool(b.consent_ad_user_data),
       consent_ad_personalization: bool(b.consent_ad_personalization),
       referrer:     nullable(b.referrer),
-      landing_page: nullable(b.landing_page)
+      landing_page: nullable(b.landing_page),
+      // Short fixed page id (e.g. ub-qualify-2) from a hidden field on each
+      // funnel's final step, so results compare by page / A/B variant without
+      // parsing the full landing_page URL. Also sent in extended below.
+      landing_page_id: nullable(b.landing_page_id)
     },
     extended: {
       // Demographics
@@ -397,6 +401,7 @@ module.exports = async function handler(req, res) {
       // Funnel identifiers + cross-system tracking
       lp:           nullable(b.lp) || 'qualify2',
       lp_variant:   nullable(b.v)  || 'A',
+      landing_page_id: nullable(b.landing_page_id),
       case_number:  caseNum  // shown on our thank-you page; same as x-request-id
     }
   };
